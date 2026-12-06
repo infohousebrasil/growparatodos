@@ -1,0 +1,1954 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Da Semente ao Deguste — Diário de Cultivo Progressivo (100 Episódios)</title>
+  <meta name="description" content="Uma jornada progressiva em 100 episódios: da arquitetura do ambiente e escolha do solo até a colheita, cura e análise sensorial." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            forest: {
+              950: '#0b0f0d',
+              900: '#101714',
+              850: '#121916',
+              800: '#18221e',
+              700: '#22302a',
+            },
+            sage: {
+              400: '#4ade80',
+              500: '#22c55e',
+              600: '#16a34a',
+            },
+            terpene: {
+              400: '#fbbf24',
+              500: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base & Scrollbar personalizada */
+    body {
+      background-color: #0b0f0d;
+      color: #f3f4f6;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(74, 222, 128, 0.06) 0%, transparent 42%),
+        radial-gradient(circle at 85% 12%, rgba(217, 119, 6, 0.05) 0%, transparent 38%);
+      min-height: 100vh;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f0d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #22302a;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2f433a;
+    }
+
+    /* Hairline borders & elevated glass feel */
+    .botanical-card {
+      background-color: #121916;
+      border: 1px solid rgba(74, 222, 128, 0.16);
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .botanical-card-hover {
+      transition: border-color 0.22s ease, transform 0.22s ease, background-color 0.22s ease;
+    }
+    .botanical-card-hover:hover {
+      border-color: rgba(74, 222, 128, 0.36);
+      background-color: #151e1a;
+    }
+
+    /* Transição suave da sanfona */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .accordion-item.is-open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-chevron {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .accordion-item.is-open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Hide scrollbar for phase pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sage-400/20 selection:text-sage-400">
+
+  <!-- Barra de Navegação Superior -->
+  <header class="sticky top-0 z-40 border-b border-emerald-400/15 bg-[#0b0f0d]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
+      <!-- Marca & Ícone Botânico -->
+      <a href="#topo" class="flex items-center gap-3 group">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-400/25 bg-forest-850 text-sage-400 shadow-inner transition group-hover:border-emerald-400/50">
+          <!-- Ícone SVG semente / broto botânico minimalista -->
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22v-9" />
+            <path d="M12 13C12 8 16.5 4.5 21 5c.5 4.5-3 9-8 9" />
+            <path d="M12 15c0-4-3.8-7-8-6.5-.4 4 2.6 7.5 7 7.5" />
+            <circle cx="12" cy="20" r="1.5" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <div>
+          <span class="block font-mono text-[11px] uppercase tracking-[0.2em] text-sage-400">Diário Progressivo</span>
+          <span class="text-base font-extrabold tracking-tight text-gray-100 sm:text-lg">DA SEMENTE AO DEGUSTE</span>
+        </div>
+      </a>
+
+      <!-- Controles Rápidos do Header -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="flex items-center gap-2 rounded-full border border-emerald-400/20 bg-forest-850 px-3.5 py-1.5 text-xs font-mono">
+          <span class="h-2 w-2 rounded-full bg-sage-400 animate-pulse"></span>
+          <span id="headerProgressBadge" class="text-gray-200 font-medium">0 / 100 Publicados</span>
+        </div>
+
+        <button
+          id="openExportModalBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2 text-xs font-semibold text-amber-300 transition hover:bg-amber-500/20 hover:border-amber-400/50"
+          title="Salvar seus vídeos permanentemente no código do GitHub"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
+          </svg>
+          <span class="hidden sm:inline">Salvar no GitHub</span>
+          <span class="sm:hidden">GitHub</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main id="topo" class="mx-auto max-w-6xl px-4 pb-24 pt-8 sm:px-6 sm:pt-12">
+
+    <!-- Hero Editorial: Explicação Clara da Experiência -->
+    <section class="botanical-card relative overflow-hidden rounded-3xl p-6 sm:p-10">
+      <div class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 left-10 h-56 w-56 rounded-full bg-amber-500/10 blur-3xl"></div>
+
+      <div class="relative z-10 max-w-3xl">
+        <div class="mb-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-400/20 bg-forest-900/90 px-3.5 py-1 text-xs font-mono text-sage-400">
+          <span>MVP EDITORIAL</span>
+          <span class="text-gray-600">•</span>
+          <span>6 FASES PROGRESSIVAS</span>
+          <span class="text-gray-600">•</span>
+          <span>100 EPISÓDIOS</span>
+        </div>
+
+        <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl lg:leading-[1.12]">
+          Da Semente ao Deguste: <span class="text-sage-400">Uma Jornada Progressiva</span> em 100 Episódios
+        </h1>
+
+        <p class="mt-5 text-base leading-relaxed text-gray-300 sm:text-lg">
+          Este projeto nasce diretamente das anotações reais de bancada para transformar o diário de cultivo em uma experiência educativa, transparente e contínua. Em vez de dicas soltas, cada episódio constrói repertório para o próximo — começando pela arquitetura do espaço (<span class="font-mono text-sm text-emerald-300">IN / OUT</span>, exaustão, ventilação, LED e fotoperíodo), passando pela escolha estratégica do solo (<span class="text-gray-100 font-medium">Orgânico Vivo, Mineral e Organomineral</span>), germinação, condução vegetativa e floração, até chegar à secagem lenta, cura controlada e avaliação sensorial no deguste.
+        </p>
+
+        <!-- Barra de Progresso Geral -->
+        <div class="mt-7 rounded-2xl border border-emerald-400/15 bg-forest-950/80 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+            <span class="uppercase tracking-wider text-gray-400">Progresso da Temporada (100 Episódios)</span>
+            <span id="progressStatsText" class="text-sage-400 font-semibold">0% concluído • 0 vídeos vinculados</span>
+          </div>
+          <div class="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-forest-800">
+            <div
+              id="progressBarFill"
+              class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-sage-400 to-amber-400 transition-all duration-500"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Pilares do Mindset -->
+      <div class="relative z-10 mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div class="rounded-2xl border border-emerald-400/15 bg-forest-900/70 p-5">
+          <div class="mb-2.5 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-sage-400">
+            <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-400/10 text-sage-400">01</span>
+            <span>Mindset Observador</span>
+          </div>
+          <h2 class="text-base font-bold text-gray-100">Documentar, não encenar</h2>
+          <p class="mt-1.5 text-sm leading-relaxed text-gray-400">
+            Leitura real de sinais da planta, ajustes de umidade, acertos e correções de rota documentados sem filtro artificial.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-emerald-400/15 bg-forest-900/70 p-5">
+          <div class="mb-2.5 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-sage-400">
+            <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-400/10 text-sage-400">02</span>
+            <span>Arquitetura do Cultivo</span>
+          </div>
+          <h2 class="text-base font-bold text-gray-100">Ambiente, Fotoperíodo e Solo</h2>
+          <p class="mt-1.5 text-sm leading-relaxed text-gray-400">
+            Do planejamento de fluxo de ar e iluminação à comparação prática entre Orgânico Vivo, Mineral e Organomineral.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-amber-400/20 bg-forest-900/70 p-5">
+          <div class="mb-2.5 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-amber-400">
+            <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-amber-400/10 text-amber-400">03</span>
+            <span>Cura & Deguste</span>
+          </div>
+          <h2 class="text-base font-bold text-gray-100">O desfecho técnico e sensorial</h2>
+          <p class="mt-1.5 text-sm leading-relaxed text-gray-400">
+            Secagem paciente, estabilização em potes herméticos, preparo limpo e ficha de notas aromáticas e de queima.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Painel de Busca, Filtros e Ações -->
+    <section class="mt-8 space-y-4">
+      <div class="botanical-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <!-- Campo de Busca -->
+          <div class="relative flex-1">
+            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.35-4.35" />
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Buscar episódio por número (ex: 17), tema (ex: orgânico vivo, 12/12, cura, LED)..."
+              class="w-full rounded-xl border border-emerald-400/20 bg-forest-950 py-2.5 pl-10 pr-4 text-sm text-gray-100 placeholder-gray-500 outline-none transition focus:border-sage-400 focus:ring-1 focus:ring-sage-400"
+            />
+          </div>
+
+          <!-- Filtro de Status & Controles de Sanfona -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-xl border border-emerald-400/15 bg-forest-950 p-1 text-xs font-medium">
+              <button type="button" data-status="all" class="status-btn rounded-lg bg-emerald-400/15 px-3 py-1.5 text-sage-400 transition">Todos</button>
+              <button type="button" data-status="with-video" class="status-btn rounded-lg px-3 py-1.5 text-gray-400 hover:text-gray-200 transition">Com Vídeo</button>
+              <button type="button" data-status="pending" class="status-btn rounded-lg px-3 py-1.5 text-gray-400 hover:text-gray-200 transition">Em Produção</button>
+            </div>
+
+            <button
+              id="expandAllBtn"
+              type="button"
+              class="rounded-xl border border-emerald-400/20 bg-forest-900 px-3 py-2 text-xs font-medium text-gray-300 transition hover:border-emerald-400/40 hover:text-white"
+            >
+              Abrir Visíveis
+            </button>
+            <button
+              id="collapseAllBtn"
+              type="button"
+              class="rounded-xl border border-emerald-400/20 bg-forest-900 px-3 py-2 text-xs font-medium text-gray-300 transition hover:border-emerald-400/40 hover:text-white"
+            >
+              Fechar Todas
+            </button>
+          </div>
+        </div>
+
+        <!-- Pílulas das 6 Fases -->
+        <div class="mt-4 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="phaseFilterContainer">
+          <button type="button" data-phase="all" class="phase-pill shrink-0 rounded-full border border-sage-400/50 bg-sage-400/15 px-3.5 py-1.5 text-xs font-semibold text-sage-400 transition">
+            Todos (100)
+          </button>
+          <button type="button" data-phase="1" class="phase-pill shrink-0 rounded-full border border-emerald-400/15 bg-forest-950 px-3.5 py-1.5 text-xs font-medium text-gray-400 hover:border-emerald-400/35 hover:text-gray-200 transition">
+            Fase 1: Ambiente & Mindset (01–15)
+          </button>
+          <button type="button" data-phase="2" class="phase-pill shrink-0 rounded-full border border-emerald-400/15 bg-forest-950 px-3.5 py-1.5 text-xs font-medium text-gray-400 hover:border-emerald-400/35 hover:text-gray-200 transition">
+            Fase 2: Solos & Nutrição (16–32)
+          </button>
+          <button type="button" data-phase="3" class="phase-pill shrink-0 rounded-full border border-emerald-400/15 bg-forest-950 px-3.5 py-1.5 text-xs font-medium text-gray-400 hover:border-emerald-400/35 hover:text-gray-200 transition">
+            Fase 3: Genética & Germinação (33–45)
+          </button>
+          <button type="button" data-phase="4" class="phase-pill shrink-0 rounded-full border border-emerald-400/15 bg-forest-950 px-3.5 py-1.5 text-xs font-medium text-gray-400 hover:border-emerald-400/35 hover:text-gray-200 transition">
+            Fase 4: Vegetativo & Arquitetura (46–62)
+          </button>
+          <button type="button" data-phase="5" class="phase-pill shrink-0 rounded-full border border-emerald-400/15 bg-forest-950 px-3.5 py-1.5 text-xs font-medium text-gray-400 hover:border-emerald-400/35 hover:text-gray-200 transition">
+            Fase 5: Floração & Colheita (63–78)
+          </button>
+          <button type="button" data-phase="6" class="phase-pill shrink-0 rounded-full border border-amber-400/20 bg-forest-950 px-3.5 py-1.5 text-xs font-medium text-gray-400 hover:border-amber-400/40 hover:text-amber-300 transition">
+            Fase 6: Secagem, Cura & Deguste (79–100)
+          </button>
+        </div>
+      </div>
+
+      <!-- Contador de resultados filtrados -->
+      <div class="flex items-center justify-between px-1 text-xs font-mono text-gray-400">
+        <span id="filterResultCount">Exibindo 100 de 100 episódios</span>
+        <span class="hidden sm:inline text-gray-500">Clique em qualquer episódio para abrir o roteiro e o espaço de vídeo</span>
+      </div>
+    </section>
+
+    <!-- Lista de Episódios (Sanfonas Agrupadas por Fase) -->
+    <section id="episodesContainer" class="mt-4 space-y-10"></section>
+
+    <!-- Estado Vazio (quando busca não encontra nada) -->
+    <div id="emptyState" class="botanical-card mt-6 hidden rounded-2xl p-10 text-center">
+      <p class="font-mono text-sm text-sage-400">Nenhum episódio encontrado</p>
+      <p class="mt-2 text-sm text-gray-400">Tente buscar por outro termo ou limpar os filtros selecionados.</p>
+      <button id="resetFiltersBtn" type="button" class="mt-4 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-xs font-semibold text-sage-400 hover:bg-emerald-400/20">
+        Limpar Filtros
+      </button>
+    </div>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="border-t border-emerald-400/15 bg-forest-950/95 py-10">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-sage-400">Da Semente ao Deguste • Projeto Editorial</p>
+          <p class="mt-1.5 text-sm text-gray-400">
+            Conteúdo estritamente educativo, técnico e documental sobre botânica, manejo e análise sensorial.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            id="footerExportBtn"
+            type="button"
+            class="rounded-xl border border-emerald-400/25 bg-forest-850 px-4 py-2 text-xs font-semibold text-gray-200 transition hover:border-sage-400 hover:text-sage-400"
+          >
+            Exportar Links para GitHub
+          </button>
+          <a href="#topo" class="rounded-xl border border-emerald-400/15 bg-forest-900 px-4 py-2 text-xs font-medium text-gray-400 hover:text-white">
+            Voltar ao topo ↑
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Exportação / Backup para GitHub -->
+  <div id="exportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="botanical-card max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-wider text-amber-400">Workflow GitHub Pages</span>
+          <h3 class="mt-1 text-xl font-bold text-white">Salvar seus vídeos permanentemente no código</h3>
+        </div>
+        <button id="closeExportModalBtn" type="button" class="rounded-xl border border-emerald-400/20 bg-forest-900 p-2 text-gray-400 hover:text-white">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="mt-3 text-sm leading-relaxed text-gray-300">
+        Os links que você adiciona nas sanfonas ficam salvos automaticamente no navegador (<code class="font-mono text-xs text-sage-400">localStorage</code>). Para que todos os visitantes do seu site no <strong>GitHub Pages</strong> vejam os vídeos publicados, copie o bloco abaixo e substitua a constante <code class="font-mono text-xs text-amber-300">SAVED_VIDEOS_CONFIG</code> no arquivo <code class="font-mono text-xs text-sage-400">index.html</code> do seu repositório.
+      </p>
+
+      <div class="mt-4">
+        <div class="mb-2 flex items-center justify-between">
+          <span class="font-mono text-xs text-gray-400">Configuração atual de vídeos e status:</span>
+          <button
+            id="copyConfigBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 rounded-lg bg-sage-500 px-3 py-1.5 text-xs font-bold text-forest-950 transition hover:bg-sage-400"
+          >
+            <span>Copiar Código</span>
+          </button>
+        </div>
+        <textarea
+          id="exportTextarea"
+          readonly
+          rows="10"
+          class="w-full rounded-xl border border-emerald-400/20 bg-forest-950 p-3.5 font-mono text-xs text-emerald-300 outline-none"
+        ></textarea>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-emerald-400/15 pt-4">
+        <div class="flex items-center gap-2">
+          <button
+            id="downloadJsonBtn"
+            type="button"
+            class="rounded-xl border border-emerald-400/25 bg-forest-900 px-3.5 py-2 text-xs font-semibold text-gray-200 hover:border-sage-400"
+          >
+            Baixar Backup (.json)
+          </button>
+          <label class="cursor-pointer rounded-xl border border-emerald-400/25 bg-forest-900 px-3.5 py-2 text-xs font-semibold text-gray-200 hover:border-sage-400">
+            Importar Backup
+            <input id="importJsonInput" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
+        <button id="doneExportBtn" type="button" class="rounded-xl bg-forest-800 px-4 py-2 text-xs font-semibold text-gray-200 hover:bg-forest-700">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Feedback (substitui alert) -->
+  <div
+    id="toastNotification"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 transition-all duration-300"
+  >
+    <div class="flex items-center gap-2.5 rounded-xl border border-sage-400/40 bg-forest-900 px-4 py-3 text-xs font-semibold text-gray-100 shadow-2xl">
+      <span class="h-2 w-2 rounded-full bg-sage-400"></span>
+      <span id="toastMessage">Ação concluída!</span>
+    </div>
+  </div>
+
+  <!-- Script Principal com todos os 100 Episódios e Lógica Interativa -->
+  <script>
+    /**
+     * ============================================================================
+     * CONFIGURAÇÃO PERMANENTE PARA O GITHUB PAGES
+     * Cole aqui o objeto gerado pelo botão "Salvar no GitHub" para deixar seus
+     * links de vídeo e episódios publicados fixos no repositório.
+     * ============================================================================
+     */
+    const SAVED_VIDEOS_CONFIG = {
+      // Exemplo de uso quando você quiser fixar no GitHub:
+      // 1: { videoUrl: "https://www.instagram.com/reel/SEU_CODIGO/", published: true }
+    };
+
+    /**
+     * Metadados das 6 Fases Progressivas
+     */
+    const PHASES = [
+      {
+        id: 1,
+        code: "FASE 01",
+        range: "EP. 01 — 15",
+        title: "Visão Geral, Mindset & Arquitetura do Ambiente",
+        subtitle: "Fundamentos do diário, diferenças entre Indoor (IN) e Outdoor (OUT), fluxo de ar, luz e fotoperíodo."
+      },
+      {
+        id: 2,
+        code: "FASE 02",
+        range: "EP. 16 — 32",
+        title: "Solos, Substratos & Nutrição de Base",
+        subtitle: "Os três pilares do caderno: Orgânico Vivo, Mineral e Organomineral, além de rega, pH e drenagem."
+      },
+      {
+        id: 3,
+        code: "FASE 03",
+        range: "EP. 33 — 45",
+        title: "Genética, Sementes & Germinação",
+        subtitle: "Curadoria de genéticas, fotoperiódicas vs. automáticas, germinação limpa e os primeiros dias de vida."
+      },
+      {
+        id: 4,
+        code: "FASE 04",
+        range: "EP. 46 — 62",
+        title: "Fase Vegetativa & Arquitetura da Planta",
+        subtitle: "Leitura de folhas, clima (VPD), treinamentos (LST, poda, desfolha) e o ponto certo para virar a chave."
+      },
+      {
+        id: 5,
+        code: "FASE 05",
+        range: "EP. 63 — 78",
+        title: "Transição, Floração & Colheita",
+        subtitle: "Virada para 12/12, stretch, controle de umidade, amadurecimento de tricomas e corte metódico."
+      },
+      {
+        id: 6,
+        code: "FASE 06",
+        range: "EP. 79 — 100",
+        title: "Secagem, Cura, Conservação & Deguste",
+        subtitle: "O desfecho sensorial: secagem lenta, estabilização em potes, preparo, queima e ficha completa de deguste."
+      }
+    ];
+
+    /**
+     * Lista completa dos 100 episódios progressivos
+     */
+    const EPISODES_DATA = [
+      // FASE 1 (01 - 15)
+      {
+        id: 1,
+        phase: 1,
+        title: "O que é o quadro e como ler este diário",
+        focus: "Apresentar a proposta progressiva da jornada 'Da Semente ao Deguste', mostrando como cada etapa prepara a seguinte.",
+        visual: "Você abrindo o caderno de anotações original e mostrando o ambiente real onde o ciclo acontece.",
+        hook: "Qual etapa do processo costuma gerar mais dúvida para você hoje: começar o setup ou finalizar na cura?"
+      },
+      {
+        id: 2,
+        phase: 1,
+        title: "Mindset do cultivador observador",
+        focus: "Aprender a observar os sinais reais da planta e do microclima em vez de seguir tabelas rígidas no piloto automático.",
+        visual: "Registro próximo das folhas e anotações diárias de temperatura, umidade e resposta visual.",
+        hook: "Você costuma anotar o que observa no dia a dia ou vai resolvendo tudo só de memória?"
+      },
+      {
+        id: 3,
+        phase: 1,
+        title: "Indoor (IN) vs. Outdoor (OUT)",
+        focus: "Comparar na prática o controle total de variáveis no ambiente fechado contra o ritmo natural e solar do ambiente aberto.",
+        visual: "Esquema IN/OUT do caderno contrastando equipamentos internos e fatores climáticos externos.",
+        hook: "Se você fosse começar hoje do zero, iria de Indoor controlado ou Outdoor aproveitando o sol?"
+      },
+      {
+        id: 4,
+        phase: 1,
+        title: "Definindo o espaço físico",
+        focus: "Avaliar medidas úteis, circulação de ar ao redor, discrição e facilidade de acesso para rega e manutenção.",
+        visual: "Trena medindo altura, largura e profundidade do espaço disponível antes de instalar qualquer item.",
+        hook: "Qual é o maior desafio do seu espaço atual: altura limitada ou controle de calor?"
+      },
+      {
+        id: 5,
+        phase: 1,
+        title: "Anatomia do ambiente ideal",
+        focus: "Entender como iluminação, renovação de ar, temperatura e umidade funcionam como um sistema único e interdependente.",
+        visual: "Visão geral do ambiente mostrando entrada de ar, saída superior, iluminação e zona das plantas.",
+        hook: "Você já percebeu como mexer na luz altera na hora a temperatura e a umidade do espaço?"
+      },
+      {
+        id: 6,
+        phase: 1,
+        title: "Luz e fotoperíodo na prática",
+        focus: "Explicar como a luz funciona como motor energético e relógio biológico que dita crescimento e floração.",
+        visual: "Timer analógico ou digital sendo configurado e demonstração da intensidade luminosa no dossel.",
+        hook: "Timer analógico clássico ou tomada inteligente: qual você confia mais para não falhar no ciclo?"
+      },
+      {
+        id: 7,
+        phase: 1,
+        title: "Exaustão e renovação de ar",
+        focus: "Por que trocar o ar viciado por ar fresco é vital para repor CO₂, remover excesso de calor e evitar umidade estagnada.",
+        visual: "Exaustor instalado na parte superior com duto de saída e demonstração do fluxo de ar negativo.",
+        hook: "Seu exaustor fica ligado 24h direto ou trabalha acoplado a um controlador de temperatura?"
+      },
+      {
+        id: 8,
+        phase: 1,
+        title: "Ventilação interna",
+        focus: "Diferenciar exaustão de circulação interna: a brisa suave fortalece os caules e evita bolsões de ar parado entre as folhas.",
+        visual: "Ventilador oscilante posicionado acima ou na linha da copa fazendo as folhas balançarem levemente.",
+        hook: "Você aponta o ventilador direto nas plantas ou prefere rebater o vento na parede?"
+      },
+      {
+        id: 9,
+        phase: 1,
+        title: "Controle de umidade: umidificador vs. desumidificador",
+        focus: "Saber quando elevar a umidade na fase jovem e quando reduzir na floração para proteger a integridade das flores.",
+        visual: "Termo-higrômetro marcando mínima e máxima ao lado de um umidificador ou desumidificador.",
+        hook: "Na sua região, o maior inimigo do cultivo é o ar seco demais ou a umidade nas alturas?"
+      },
+      {
+        id: 10,
+        phase: 1,
+        title: "LED no cultivo",
+        focus: "Avaliar cobertura real, espectro, distância da copa e gerenciamento térmico dos painéis de LED modernos.",
+        visual: "Painel LED ligado, ajuste das catracas de altura e medição de distância até o topo das plantas.",
+        hook: "Você regula a intensidade da luz no dimmer ou prefere subir e descer a altura do painel?"
+      },
+      {
+        id: 11,
+        phase: 1,
+        title: "Vasos: tamanho, material e drenagem",
+        focus: "Como o volume de substrato e o tipo de vaso (feltro, plástico, air-pot) moldam o desenvolvimento radicular e o ritmo de rega.",
+        visual: "Comparativo lado a lado de vasos diferentes, furos de drenagem e prato coletor.",
+        hook: "Time vaso de feltro pela poda aérea das raízes ou vaso rígido pela retenção de umidade?"
+      },
+      {
+        id: 12,
+        phase: 1,
+        title: "Organizando os componentes antes de começar",
+        focus: "Montar um checklist enxuto e funcional antes de germinar qualquer semente, evitando improvisos no meio do ciclo.",
+        visual: "Bancada organizada com todos os componentes do caderno conferidos um a um antes do start.",
+        hook: "Qual equipamento você considera indispensável desde o Dia 1 e qual dá para deixar para depois?"
+      },
+      {
+        id: 13,
+        phase: 1,
+        title: "Fotoperíodo (Foto): Ambiente 1 (vega) vs. Ambiente 2 (flora)",
+        focus: "Entender a divisão clássica entre 18/6 ou 16/8 na fase vegetativa e 12/12 para induzir e manter a floração.",
+        visual: "Anotação do caderno destacando Ambiente 1 (18/6 - 16/8) e Ambiente 2 (12/12).",
+        hook: "Na fase vegetativa das fotoperiódicas, você prefere rodar em 18/6 ou economizar energia no 16/8?"
+      },
+      {
+        id: 14,
+        phase: 1,
+        title: "O '?' do tempo de vega",
+        focus: "Por que o tempo de vegetativo nas fotoperiódicas é uma escolha estratégica baseada em espaço e estrutura, não um número fixo.",
+        visual: "Zoom na interrogação anotada no caderno ao lado de 'vega' e comparação de plantas em tamanhos distintos.",
+        hook: "Quanto tempo de vega você costuma dar antes de virar para 12/12 no seu espaço?"
+      },
+      {
+        id: 15,
+        phase: 1,
+        title: "Automáticas (Auto): 'tempo: ver seed'",
+        focus: "Como interpretar a ficha técnica da genética automática e respeitar o relógio biológico já programado na semente.",
+        visual: "Embalagem/ficha de genética automática ao lado da anotação 'Auto — tempo: ver seed' no caderno.",
+        hook: "Você já rodou automáticas no 20/4 ou prefere manter 18/6 do início ao fim?"
+      },
+
+      // FASE 2 (16 - 32)
+      {
+        id: 16,
+        phase: 2,
+        title: "Por que a escolha do solo muda todo o jogo",
+        focus: "Entender que a saúde da parte aérea é reflexo direto do ambiente radicular, oxigenação e disponibilidade de nutrientes.",
+        visual: "Comparação visual de raízes saudáveis e brancas contra um substrato compactado.",
+        hook: "Você sente mais segurança controlando tudo na rega ou deixando o solo trabalhar por você?"
+      },
+      {
+        id: 17,
+        phase: 2,
+        title: "Os 3 caminhos de solo no seu caderno",
+        focus: "Panorama claro das três colunas do projeto: Orgânico Vivo, Mineral e Organomineral, com prós e perfil de manejo.",
+        visual: "As três colunas desenhadas no caderno com amostras físicas de cada substrato à frente.",
+        hook: "Com qual dessas três escolas você mais se identifica hoje: Orgânico Vivo, Mineral ou Organomineral?"
+      },
+      {
+        id: 18,
+        phase: 2,
+        title: "Solo Orgânico Vivo: a filosofia do sistema",
+        focus: "Compreender a lógica de alimentar a microbiologia do solo para que ela disponibilize nutrientes sob demanda para a planta.",
+        visual: "Textura escura, úmida e aerada de um solo vivo bem estruturado nas mãos.",
+        hook: "Para você, o maior atrativo do solo vivo é a praticidade da rega só com água ou o perfil de terpenos?"
+      },
+      {
+        id: 19,
+        phase: 2,
+        title: "Base vegetal no orgânico vivo",
+        focus: "O papel da turfa, fibra de coco, casca de arroz carbonizada e perlita na estrutura física, aeração e retenção hídrica.",
+        visual: "Ingredientes da base vegetal separados em potes antes da mistura homogênea.",
+        hook: "Você prefere usar perlita ou casca de arroz carbonizada para garantir a aeração da base?"
+      },
+      {
+        id: 20,
+        phase: 2,
+        title: "Farinhas e minerais no solo vivo",
+        focus: "Como pós de rocha, farinhas vegetais e fontes naturais criam uma reserva mineral de liberação gradual ao longo do ciclo.",
+        visual: "Anotação 'Farinhas e minerais' do caderno e pesagem precisa dos insumos secos.",
+        hook: "Você monta sua própria receita de solo vivo do zero ou usa kits prontos de super soil?"
+      },
+      {
+        id: 21,
+        phase: 2,
+        title: "Húmus no solo vivo",
+        focus: "A importância do húmus de minhoca de qualidade como fonte de matéria orgânica estabilizada e inóculo biológico.",
+        visual: "Húmus solto e sem odor forte sendo incorporado à base vegetal e aos minerais.",
+        hook: "Você já faz compostagem ou minhocário em casa ou compra húmus selecionado?"
+      },
+      {
+        id: 22,
+        phase: 2,
+        title: "Maturação e descanso do solo vivo",
+        focus: "Por que umedecer e deixar o solo vivo descansar antes do plantio evita aquecimento microbiano e queima de raízes jovens.",
+        visual: "Substrato recém-misturado descansando em recipiente ventilado com etiqueta de data.",
+        hook: "Quantos dias de descanso você costuma dar no seu solo vivo antes de colocar a planta?"
+      },
+      {
+        id: 23,
+        phase: 2,
+        title: "Solo Mineral: o que muda na abordagem",
+        focus: "Entender o cultivo mineral como um sistema de resposta rápida e precisão, onde você entrega os sais diretamente na solução.",
+        visual: "Coluna 'Mineral' do caderno com substrato leve/inerte e frascos de nutrição alinhados.",
+        hook: "O que mais te chama atenção no mineral: a velocidade de crescimento ou o controle exato?"
+      },
+      {
+        id: 24,
+        phase: 2,
+        title: "Equipamentos no sistema mineral",
+        focus: "Apresentar os aliados indispensáveis do mineral: medidor de pH, medidor de EC/PPM, pipetas e balança de precisão.",
+        visual: "Bancada de preparo com canetas medidoras calibradas, copo medidor e solução de calibração.",
+        hook: "Qual medidor você considera mais crítico manter sempre calibrado: pH ou EC?"
+      },
+      {
+        id: 25,
+        phase: 2,
+        title: "Base mineral",
+        focus: "Como escolher substratos inertes ou semi-inertes (coco, turfa/perlita) que garantem oxigênio máximo para fertirrigação.",
+        visual: "Textura limpa e aerada da base inerte sendo hidratada e tamponada antes do uso.",
+        hook: "No cultivo mineral, você prefere trabalhar com fibra de coco pura ou mistura turfa + perlita?"
+      },
+      {
+        id: 26,
+        phase: 2,
+        title: "Fertilizantes minerais",
+        focus: "Leitura de rótulos (NPK e micronutrientes), ordem de mistura na água e como evitar travamentos por excesso de sais.",
+        visual: "Sequência de preparo da solução nutritiva, mexendo bem entre cada componente.",
+        hook: "Você segue a tabela do fabricante à risca ou começa sempre com metade da dose recomendada?"
+      },
+      {
+        id: 27,
+        phase: 2,
+        title: "Solo Organomineral: o meio-termo estratégico",
+        focus: "Como unir o conforto biológico de uma base orgânica rica com ajustes minerais ou organominerais pontuais na flora.",
+        visual: "Terceira coluna do caderno ('Organomineral') ilustrando a ponte entre os dois mundos.",
+        hook: "Você já testou complementar uma base orgânica com reforço mineral na floração?"
+      },
+      {
+        id: 28,
+        phase: 2,
+        title: "Quando escolher cada tipo de solo",
+        focus: "Critérios práticos de decisão: tempo disponível na semana, orçamento, tamanho de vaso e experiência atual.",
+        visual: "Quadro comparativo resumindo rotina de rega e nível de controle de cada sistema.",
+        hook: "Levando em conta sua rotina semanal hoje, qual sistema encaixa melhor no seu tempo?"
+      },
+      {
+        id: 29,
+        phase: 2,
+        title: "Aeração e drenagem do substrato",
+        focus: "Garantir que a água entre por igual e escoe sem empoçar, mantendo bolsas de oxigênio vitais na zona das raízes.",
+        visual: "Teste prático de rega mostrando o escoamento uniforme pelo fundo do vaso.",
+        hook: "Você costuma usar camada de drenagem no fundo do vaso ou confia só na aeração do substrato?"
+      },
+      {
+        id: 30,
+        phase: 2,
+        title: "Água e qualidade da rega",
+        focus: "Cuidados com cloro da rede, temperatura da água, frequência de rega e o equilíbrio entre seco e encharcado.",
+        visual: "Água descansando em balde aberto ou filtrada e técnica de rega lenta em círculos.",
+        hook: "Você deixa a água descansar para evaporar o cloro ou usa filtro antes de regar?"
+      },
+      {
+        id: 31,
+        phase: 2,
+        title: "pH e condutividade na prática",
+        focus: "Desmistificar números de pH e EC, mostrando como a faixa correta destrava a absorção de nutrientes sem neurose.",
+        visual: "Leitura ao vivo no visor do medidor e ajuste fino com regulador.",
+        hook: "Você mede também o runoff (água que sai no prato) ou acompanha só a solução de entrada?"
+      },
+      {
+        id: 32,
+        phase: 2,
+        title: "Erros clássicos de substrato e rega",
+        focus: "Identificar cedo o excesso de rega (folhas pesadas e caídas) versus sede real e compactação do solo.",
+        visual: "Comparação de peso do vaso úmido versus vaso leve na hora certa de regar.",
+        hook: "Qual foi o primeiro erro de rega que você cometeu quando começou a cultivar?"
+      },
+
+      // FASE 3 (33 - 45)
+      {
+        id: 33,
+        phase: 3,
+        title: "Lendo a genética antes de germinar",
+        focus: "Interpretar linhagem, dominância, altura esperada, tempo de floração e perfil aromático antes de escolher o lote.",
+        visual: "Ficha técnica da genética aberta ao lado das anotações de planejamento de espaço.",
+        hook: "Na hora de escolher uma genética, você olha primeiro o perfil de aroma ou o tempo de ciclo?"
+      },
+      {
+        id: 34,
+        phase: 3,
+        title: "Parcerias de seeds e curadoria",
+        focus: "Como selecionar genéticas confiáveis e alinhar o que entra no diário com a proposta educativa do ciclo.",
+        visual: "Apresentação transparente das embalagens lacradas e critérios de escolha para a temporada.",
+        hook: "Que tipo de perfil genético você gostaria de ver documentado nos próximos ciclos aqui?"
+      },
+      {
+        id: 35,
+        phase: 3,
+        title: "Fotoperiódicas vs. Automáticas na prática",
+        focus: "Comparar margem de recuperação a erros, necessidade de transplante e previsibilidade de colheita entre os dois tipos.",
+        visual: "Linha do tempo comparativa desenhada no caderno entre ciclo Foto e ciclo Auto.",
+        hook: "Para quem está no primeiro cultivo, você recomenda começar com Fotoperiódica ou Automática?"
+      },
+      {
+        id: 36,
+        phase: 3,
+        title: "Armazenamento correto de sementes",
+        focus: "Proteger a viabilidade e o vigor germinativo controlando escuridão, temperatura estável e baixa umidade.",
+        visual: "Recipiente hermético escuro com sílica gel guardando as embalagens corretamente.",
+        hook: "Onde você costuma guardar suas seeds entre um ciclo e outro?"
+      },
+      {
+        id: 37,
+        phase: 3,
+        title: "Preparando a germinação",
+        focus: "Higiene das mãos e materiais, temperatura amena constante e umidade controlada sem encharcamento.",
+        visual: "Preparação limpa da bancada com borrifador, recipiente e controle térmico.",
+        hook: "Você faz pré-hidratação em copo d'água ou vai direto para o método úmido?"
+      },
+      {
+        id: 38,
+        phase: 3,
+        title: "Métodos de germinação e seus cuidados",
+        focus: "Analisar papel toalha úmido, jiffy/cubo inerte e plantio direto no substrato leve, destacando os cuidados de cada um.",
+        visual: "Acompanhamento da abertura da casca e surgimento da radícula branca.",
+        hook: "Qual método de germinação te dá maior taxa de sucesso hoje?"
+      },
+      {
+        id: 39,
+        phase: 3,
+        title: "A saída da casca e os cotilédones",
+        focus: "O momento sensível em que a plântula rompe o solo, abre os cotilédones e começa a fotossíntese.",
+        visual: "Close macro dos cotilédones abrindo sob luz suave e umidade elevada.",
+        hook: "Você já precisou ajudar uma casquinha presa a sair ou deixa a natureza resolver?"
+      },
+      {
+        id: 40,
+        phase: 3,
+        title: "Transplante da plântula",
+        focus: "Como transferir a muda com suavidade para o vaso inicial ou definitivo sem romper raízes finas.",
+        visual: "Passo a passo do transplante delicado, mantendo a radícula protegida da luz forte.",
+        hook: "Nas automáticas você já germina direto no vaso final ou faz um transplante inicial?"
+      },
+      {
+        id: 41,
+        phase: 3,
+        title: "Primeiros dias de vida",
+        focus: "Aplicar a regra do 'menos é mais': pouca água ao redor do caule, luz moderada e umidade alta.",
+        visual: "Rega suave com seringa ou borrifador em anel ao redor da plântula.",
+        hook: "Qual é a maior tentação nos primeiros 7 dias que mais atrapalha quem está ansioso?"
+      },
+      {
+        id: 42,
+        phase: 3,
+        title: "Identificando plântulas lentas ou fracas",
+        focus: "Diagnosticar estiolamento por falta de luz, tombamento (damping-off) ou atraso por frio no substrato.",
+        visual: "Comparação entre plântula compacta e vigorosa versus plântula alongada buscando luz.",
+        hook: "Você já salvou uma plântula que estiolou no começo apenas ajustando luz e substrato?"
+      },
+      {
+        id: 43,
+        phase: 3,
+        title: "Registro do Dia 1",
+        focus: "Definir o marco oficial de início do diário e anotar genética, substrato, clima e data de emergência.",
+        visual: "Página do diário sendo preenchida com data, código da planta e parâmetros iniciais.",
+        hook: "Você conta os dias do ciclo a partir da germinação ou da abertura dos primeiros pares de folhas?"
+      },
+      {
+        id: 44,
+        phase: 3,
+        title: "Checkpoint da fase inicial",
+        focus: "Revisar exaustão, altura do LED e drenagem antes que o crescimento acelerado da fase vegetativa comece.",
+        visual: "Inspeção completa do setup com as mudas já firmes no primeiro nó verdadeiro.",
+        hook: "Tudo conferido na fase inicial: qual ajuste você sempre faz antes de entrar na vega?"
+      },
+      {
+        id: 45,
+        phase: 3,
+        title: "Recapitulando Ep. 01 a 44",
+        focus: "Consolidar os pilares de ambiente, solo e germinação que sustentam todo o restante da série.",
+        visual: "Resumo visual rápido passando pelo caderno, solo preparado e mudas saudáveis.",
+        hook: "Dos primeiros 45 episódios, qual tema foi mais útil para organizar suas ideias?"
+      },
+
+      // FASE 4 (46 - 62)
+      {
+        id: 46,
+        phase: 4,
+        title: "Entrando na fase vegetativa",
+        focus: "O que muda quando o sistema radicular se estabelece e a planta passa a produzir folhas e nós em ritmo acelerado.",
+        visual: "Evolução em timelapse ou comparativo semanal mostrando o ganho rápido de massa foliar.",
+        hook: "Você também acha a fase vegetativa a etapa mais gostosa de acompanhar a transformação diária?"
+      },
+      {
+        id: 47,
+        phase: 4,
+        title: "Clima da vega (temperatura, umidade e VPD)",
+        focus: "Entender de forma simples o equilíbrio entre temperatura e umidade (VPD) para manter os estômatos abertos e transpirando bem.",
+        visual: "Leitura do termo-higrômetro e explicação visual da relação calor x umidade na vega.",
+        hook: "Você acompanha tabela de VPD no seu cultivo ou guia pelo conforto térmico tradicional?"
+      },
+      {
+        id: 48,
+        phase: 4,
+        title: "Leitura diária das folhas",
+        focus: "Interpretar postura das folhas (rezando para cima ou caídas), brilho, textura e tonalidade de verde.",
+        visual: "Close nas folhas saudáveis em ângulo erguido logo após o acender das luzes.",
+        hook: "Você costuma observar suas plantas logo que a luz liga ou antes de desligar?"
+      },
+      {
+        id: 49,
+        phase: 4,
+        title: "Deficiências vs. excessos na vega",
+        focus: "Aprender a diferenciar falta real de nutriente de bloqueio por pH desregulado ou excesso de adubação.",
+        visual: "Guia visual de pontas queimadas (excesso) versus amarelamento de folhas baixas (mobilidade).",
+        hook: "Diante de uma mancha na folha, sua primeira atitude é checar o pH ou adicionar nutriente?"
+      },
+      {
+        id: 50,
+        phase: 4,
+        title: "Estrutura e copa",
+        focus: "Quebrar a dominância apical para transformar uma única ponta alta em vários topos nivelados recebendo a mesma luz.",
+        visual: "Vista superior da copa mostrando distribuição simétrica dos ramos laterais.",
+        hook: "Você prefere conduzir poucas plantas grandes ocupando o espaço ou várias plantas menores?"
+      },
+      {
+        id: 51,
+        phase: 4,
+        title: "LST (treinamento de baixo estresse)",
+        focus: "Dobrar e amarrar suavemente o caule principal e ramos secundários sem cortes, abrindo luz para o interior da planta.",
+        visual: "Amarras macias prendendo o ramo na borda do vaso e a resposta dos brotos subindo no dia seguinte.",
+        hook: "Você usa arame encapado, barbante ou presilhas plásticas para fazer LST?"
+      },
+      {
+        id: 52,
+        phase: 4,
+        title: "Poda apical e ramificação",
+        focus: "Quando realizar o corte no topo (geralmente entre o 4º e 6º nó), higiene da tesoura e tempo de recuperação.",
+        visual: "Momento exato do corte limpo acima do nó e o surgimento dos dois novos ramos principais.",
+        hook: "Você faz apenas uma poda apical ou gosta de combinar com mais podas formando manifold?"
+      },
+      {
+        id: 53,
+        phase: 4,
+        title: "Desfolha estratégica na vega",
+        focus: "Remover seletivamente folhas grandes que bloqueiam luz de brotos promissores ou impedem a circulação interna de ar.",
+        visual: "Antes e depois de uma limpeza leve de folhas internas sem depenar a planta.",
+        hook: "Você é do time que faz desfolha pontual ou prefere apenas dobrar as folhas por baixo dos ramos?"
+      },
+      {
+        id: 54,
+        phase: 4,
+        title: "Manejo de automáticas na vega",
+        focus: "Por que o treino em automáticas deve ser leve e precoce, evitando podas pesadas que atrasem o curto tempo vegetativo.",
+        visual: "Planta automática recebendo LST suave na terceira semana sem estresse de corte.",
+        hook: "Nas automáticas você arrisca poda apical se ela vier muito vigorosa ou fica só no LST?"
+      },
+      {
+        id: 55,
+        phase: 4,
+        title: "Manejo de fotoperiódicas na vega",
+        focus: "Aproveitar a liberdade de tempo das fotoperiódicas para modelar a copa, preencher rede (ScrOG) e recuperar podas.",
+        visual: "Rede de ScrOG instalada nivelando todos os topos antes da mudança de fotoperíodo.",
+        hook: "Você já usou rede de ScrOG ou prefere conduzir só com amarras no próprio vaso?"
+      },
+      {
+        id: 56,
+        phase: 4,
+        title: "Transplante intermediário",
+        focus: "Sinais de que as raízes colonizaram o vaso atual e técnica para passar ao vaso definitivo antes da floração.",
+        visual: "Torrão branco e bem colonizado saindo inteiro do vaso menor para o maior.",
+        hook: "Quantos dias antes de virar para 12/12 você costuma fazer o último transplante?"
+      },
+      {
+        id: 57,
+        phase: 4,
+        title: "Prevenção sanitária na vega",
+        focus: "Rotina preventiva com limpeza do espaço, inspeção no verso das folhas e manejo integrado antes da floração.",
+        visual: "Inspeção com lupa no verso das folhas e higienização do piso e bandejas.",
+        hook: "Qual hábito de prevenção você nunca pula antes de iniciar a floração?"
+      },
+      {
+        id: 58,
+        phase: 4,
+        title: "Ajustes finos de iluminação",
+        focus: "Aumentar gradualmente a entrega de luz conforme a copa ganha área foliar, observando se as bordas das folhas pedem alívio.",
+        visual: "Ajuste de dimmer/altura e verificação de temperatura na altura exata do topo.",
+        hook: "Você mede PPFD/DLI no celular ou ajusta a luz pela resposta visual das pontas?"
+      },
+      {
+        id: 59,
+        phase: 4,
+        title: "Erros de vega que custam caro na flora",
+        focus: "Entrar na floração com plantas desnutridas, pragas mal resolvidas ou copa desnivelada compromete o resultado final.",
+        visual: "Checklist de correções obrigatórias antes de alterar o timer para 12/12.",
+        hook: "Qual erro na vega já te deu trabalho lá na frente na floração?"
+      },
+      {
+        id: 60,
+        phase: 4,
+        title: "Como saber que a planta está pronta para avançar",
+        focus: "Avaliar preenchimento horizontal do espaço, vigor das raízes, maturidade alternada dos nós e margem de altura para o stretch.",
+        visual: "Medição da altura livre restante até o LED descontando o esticamento esperado.",
+        hook: "Com qual percentual da tenda preenchida você costuma virar a chave para flora?"
+      },
+      {
+        id: 61,
+        phase: 4,
+        title: "Preparando a transição para 12/12",
+        focus: "Checar vedação total contra vazamentos de luz no período escuro, reprogramar o timer e limpar o ambiente.",
+        visual: "Teste de escuridão total dentro do espaço e ajuste do relógio para 12h luz / 12h escuro.",
+        hook: "Você já conferiu de dentro do grow fechado se entra alguma fresta de luz durante a noite?"
+      },
+      {
+        id: 62,
+        phase: 4,
+        title: "Fechamento da fase vegetativa",
+        focus: "Balanço visual e técnico de todo o trabalho estrutural construído até aqui antes do início da floração.",
+        visual: "Registro fotográfico completo da planta pronta no último dia de vegetativo.",
+        hook: "Dá um orgulho ver a estrutura formada antes da flora começar, né? Como está a sua aí?"
+      },
+
+      // FASE 5 (63 - 78)
+      {
+        id: 63,
+        phase: 5,
+        title: "A virada para 12/12",
+        focus: "O que muda hormonalmente na planta nos primeiros 10 a 14 dias após a redução das horas de luz e o surgimento dos pré-flores.",
+        visual: "Primeiros pistilos brancos surgindo nos nós superiores e registro do Dia 1 de flora.",
+        hook: "Você começa a contar as semanas de flora no dia que muda o timer ou quando aparecem os primeiros pistilos?"
+      },
+      {
+        id: 64,
+        phase: 5,
+        title: "O stretch (esticamento inicial)",
+        focus: "Conduzir o crescimento vertical acelerado das primeiras semanas de floração nivelando os ramos mais altos.",
+        visual: "Comparativo de altura entre a semana 1 e a semana 3 de floração.",
+        hook: "Qual genética já te surpreendeu dobrando ou triplicando de tamanho no stretch?"
+      },
+      {
+        id: 65,
+        phase: 5,
+        title: "Ajustando umidade e fluxo de ar na flora",
+        focus: "Reduzir gradualmente a umidade relativa e reforçar a circulação para proteger flores densas contra fungos.",
+        visual: "Termo-higrômetro ajustado para faixa mais seca e fluxo de ar cruzado.",
+        hook: "Qual faixa de umidade você busca manter no auge da floração?"
+      },
+      {
+        id: 66,
+        phase: 5,
+        title: "Mudança de demanda nutricional na flora",
+        focus: "A transição da demanda alta de nitrogênio para maior necessidade de fósforo, potássio, cálcio e magnésio.",
+        visual: "Ajuste gradual da nutrição acompanhando a formação dos primeiros botões.",
+        hook: "Você faz transição gradual dos nutrientes nas duas primeiras semanas de flora ou muda direto?"
+      },
+      {
+        id: 67,
+        phase: 5,
+        title: "Poda e limpeza de início de flora (lollipopping)",
+        focus: "Limpar ramos baixos sombreados por volta da 3ª semana de flora para concentrar energia nos topos iluminados.",
+        visual: "Limpeza do terço inferior da planta após o fim do stretch.",
+        hook: "Você costuma fazer lollipopping na semana 3 de flora ou deixa a planta intacta?"
+      },
+      {
+        id: 68,
+        phase: 5,
+        title: "Suporte de ramos e estrutura",
+        focus: "Instalar tutores, estacas ou segunda rede de apoio antes que o ganho de peso incline os ramos.",
+        visual: "Ramos pesados sustentados com segurança evitando dobras ou quebras.",
+        hook: "Você prefere usar estacas individuais, ioiôs ou segunda camada de rede?"
+      },
+      {
+        id: 69,
+        phase: 5,
+        title: "Evolução dos cálices, pistilos e tricomas",
+        focus: "Acompanhar o engorde dos cálices, a mudança de cor dos pistilos e o surgimento da resina.",
+        visual: "Sequência macro mostrando a evolução estrutural das flores semana após semana.",
+        hook: "Qual semana da floração você acha mais impressionante de acompanhar?"
+      },
+      {
+        id: 70,
+        phase: 5,
+        title: "Aromas que começam a aparecer",
+        focus: "Observar o desenvolvimento dos perfis aromáticos (cítrico, terroso, doce, gasoso) ao longo da maturação.",
+        visual: "Anotação das primeiras impressões aromáticas no caderno durante o manejo.",
+        hook: "Qual perfil de aroma te conquista na hora quando você abre o espaço de cultivo?"
+      },
+      {
+        id: 71,
+        phase: 5,
+        title: "Meados da flora: consistência e rotina",
+        focus: "Manter estabilidade ambiental e nutricional sem inventar mudanças bruscas na fase de maior densidade.",
+        visual: "Rotina calma de checagem diária de parâmetros e rega equilibrada.",
+        hook: "Na metade da flora você mantém o plano firme ou costuma testar reforços?"
+      },
+      {
+        id: 72,
+        phase: 5,
+        title: "Controle de calor e iluminação na flora",
+        focus: "Proteger os terpenos voláteis evitando temperaturas altas no topo e estresse luminoso na reta final.",
+        visual: "Verificação de temperatura na altura dos topos e ajuste de distância do painel.",
+        hook: "Você costuma diminuir um pouco a potência da luz nas últimas semanas para preservar aromas?"
+      },
+      {
+        id: 73,
+        phase: 5,
+        title: "Monitorando problemas comuns na flora",
+        focus: "Inspeção atenta para evitar excesso de sais, estresse por luz ou sinais de umidade presa dentro dos botões.",
+        visual: "Checagem visual cuidadosa dos topos e folhas próximas às flores.",
+        hook: "Qual sinal na floração faz você ligar o alerta imediatamente?"
+      },
+      {
+        id: 74,
+        phase: 5,
+        title: "Reta final da floração",
+        focus: "Observar a senescência natural (outono das folhas), redução no consumo de água e o fechamento dos cálices.",
+        visual: "Cores de outono surgindo naturalmente nas folhas maiores enquanto as flores terminam de inchar.",
+        hook: "Você gosta de ver as cores de outono aparecendo nas folhas no final do ciclo?"
+      },
+      {
+        id: 75,
+        phase: 5,
+        title: "Preparação para a colheita",
+        focus: "Organizar o ambiente de secagem antecipadamente, higienizar tesouras e definir a logística do dia do corte.",
+        visual: "Ambiente escuro testado e estabilizado antes mesmo de cortar a primeira planta.",
+        hook: "Você já deixa o espaço de secagem climatizado um dia antes da colheita?"
+      },
+      {
+        id: 76,
+        phase: 5,
+        title: "Ponto de colheita na prática",
+        focus: "Usar lupa ou microscópio nos cálices (não nas folhas de açúcar) para ler tricomas transparentes, leitosos e âmbar.",
+        visual: "Imagem ampliada dos tricomas mostrando a proporção entre cabeças leitosas e âmbar.",
+        hook: "Você prefere colher no pico leitoso ou espera uma porcentagem maior de tricomas âmbar?"
+      },
+      {
+        id: 77,
+        phase: 5,
+        title: "Dia da colheita: organização e corte",
+        focus: "Definir entre trimagem úmida ou seca conforme o clima local e executar o corte de forma limpa e organizada.",
+        visual: "Corte na base ou por ramos principais e remoção apenas das folhas maiores sem resina.",
+        hook: "No seu clima, funciona melhor tirar as folhas maiores antes de pendurar ou secar a planta inteira?"
+      },
+      {
+        id: 78,
+        phase: 5,
+        title: "Da planta viva ao pós-colheita",
+        focus: "Entender que a colheita encerra o cultivo, mas a qualidade sensorial final depende diretamente das próximas semanas.",
+        visual: "Ramos pendurados de cabeça para baixo iniciando a etapa de secagem.",
+        hook: "Você concorda que uma secagem mal feita pode apagar meses de dedicação no cultivo?"
+      },
+
+      // FASE 6 (79 - 100)
+      {
+        id: 79,
+        phase: 6,
+        title: "A importância crítica da secagem",
+        focus: "Explicar como a evaporação lenta da umidade interna permite a quebra da clorofila e preserva os compostos aromáticos.",
+        visual: "Termo-higrômetro dentro da câmara escura de secagem registrando estabilidade.",
+        hook: "Quantos dias costuma durar a sua secagem ideal antes de ir para os potes?"
+      },
+      {
+        id: 80,
+        phase: 6,
+        title: "Ambiente de secagem: temperatura, umidade e escuridão",
+        focus: "Buscar o equilíbrio próximo de 18–20°C e 55–60% de umidade, no escuro total e sem vento direto nas flores.",
+        visual: "Ventilador apontado para a parede/piso apenas para mover o ar do ambiente, nunca direto nos ramos.",
+        hook: "Qual é a parte mais difícil de controlar na secagem onde você mora: calor ou baixa umidade?"
+      },
+      {
+        id: 81,
+        phase: 6,
+        title: "Secagem lenta vs. secagem rápida",
+        focus: "Comparar a textura, o cheiro de grama verde (clorofila presa) e a suavidade entre secar em 4 dias versus 10 a 14 dias.",
+        visual: "Quadro explicativo mostrando a curva gradual de perda de umidade.",
+        hook: "Você já notou a diferença absurda de aroma quando consegue estender a secagem por mais de 10 dias?"
+      },
+      {
+        id: 82,
+        phase: 6,
+        title: "Como testar se está no ponto de ir para a cura",
+        focus: "Combinar o teste do estalo suave nos galhos finos com a textura externa crocante antes de envasar.",
+        visual: "Teste prático dobrando um ramo fino e preparando a trimagem final limpa.",
+        hook: "Você guia pelo estalo do galho ou usa um mini higrômetro dentro do pote para ter certeza?"
+      },
+      {
+        id: 83,
+        phase: 6,
+        title: "Início da cura: potes herméticos e controle",
+        focus: "Acomodar as flores trimadas em potes de vidro herméticos preenchendo cerca de 75% do volume, com mini higrômetro interno.",
+        visual: "Flores sendo colocadas cuidadosamente nos potes de vidro limpos e etiquetados.",
+        hook: "Você etiqueta seus potes com data de colheita, genética e início da cura?"
+      },
+      {
+        id: 84,
+        phase: 6,
+        title: "Rotina de abertura (burping) e umidade estável",
+        focus: "Abrir os potes diariamente nas primeiras semanas para renovar o ar e redistribuir a umidade do centro para fora.",
+        visual: "Abertura dos potes, conferência do higrômetro na faixa de 58–62% e controle com sachê regulador se necessário.",
+        hook: "Por quantas semanas você mantém a rotina de abrir os potes todos os dias?"
+      },
+      {
+        id: 85,
+        phase: 6,
+        title: "O que acontece durante a cura",
+        focus: "Entender a transformação bioquímica: degradação residual de clorofila e açúcares, arredondando o sabor e intensificando o buquê.",
+        visual: "Close das flores descansando no vidro escuro longe de luz e calor.",
+        hook: "Qual tempo mínimo de cura você considera obrigatório antes de fazer a avaliação oficial?"
+      },
+      {
+        id: 86,
+        phase: 6,
+        title: "Comparativo: 1 semana vs. 3+ semanas de cura",
+        focus: "Registrar a diferença real de aroma ao abrir o pote e suavidade entre uma amostra recém-secada e outra curada.",
+        visual: "Dois potes etiquetados lado a lado comparando evolução visual e aromática.",
+        hook: "Você consegue segurar a ansiedade e guardar um pote para curar por mais de um mês?"
+      },
+      {
+        id: 87,
+        phase: 6,
+        title: "Conservação a médio prazo",
+        focus: "Como proteger o lote curado contra luz UV, calor, oxigênio excessivo e ressecamento ao longo dos meses.",
+        visual: "Armazenamento em local fresco, escuro e estável com vedação íntegra.",
+        hook: "Você prefere vidro transparente guardado no armário escuro ou potes com proteção UV?"
+      },
+      {
+        id: 88,
+        phase: 6,
+        title: "Preparo antes do consumo",
+        focus: "Cuidados na manipulação, escolha do dichavador para não esmagar os tricomas e organização limpa da bancada.",
+        visual: "Dichavador limpo em ação preservando a textura solta e resinada.",
+        hook: "Você prefere dichavador de dentes mais espaçados para deixar mais aerado ou mais fino?"
+      },
+      {
+        id: 89,
+        phase: 6,
+        title: "A escolha do meio: seda, piteira ou alternativa",
+        focus: "Como papéis ultrafinos sem branqueamento, piteiras longas ou vaporizadores influenciam a pureza da percepção sensorial.",
+        visual: "Comparativo de acessórios limpos e bem preparados para não interferir no perfil da genética.",
+        hook: "Na hora de avaliar uma genética nova, qual acessório você escolhe para sentir o sabor mais limpo?"
+      },
+      {
+        id: 90,
+        phase: 6,
+        title: "A hora da fumaça: fluxo, queima e cinza",
+        focus: "Observar na prática a uniformidade da queima, a circulação do fluxo e a estabilidade da cinza como reflexo da secagem e cura.",
+        visual: "Registro técnico focado na queima parelha e lenta.",
+        hook: "Para você, uma queima uniforme e suave é o maior atestado de cura bem feita?"
+      },
+      {
+        id: 91,
+        phase: 6,
+        title: "Por que a queima falha ou fica áspera",
+        focus: "Relacionar queima irregular ou aspereza com excesso de umidade interna, secagem apressada ou preparo muito compactado.",
+        visual: "Diagnóstico prático mostrando como ajustar umidade e preparo.",
+        hook: "Você já salvou um lote que parecia áspero apenas dando mais tempo de pote?"
+      },
+      {
+        id: 92,
+        phase: 6,
+        title: "Entrando no deguste: como avaliar com critério",
+        focus: "Apresentar a metodologia simples e repetível do quadro para avaliar cada colheita com calma e atenção sensorial.",
+        visual: "Ficha de Deguste aberta na mesa com os critérios organizados.",
+        hook: "Você costuma comparar anotações entre ciclos diferentes ou avalia cada um de cabeça?"
+      },
+      {
+        id: 93,
+        phase: 6,
+        title: "Aroma a frio e após o preparo",
+        focus: "Separar as notas percebidas diretamente no pote fechado daquelas que se abrem quando as glândulas são rompidas.",
+        visual: "Anotação das camadas aromáticas antes e depois de dichavar.",
+        hook: "Qual genética te surpreendeu mais mudando completamente de cheiro depois de dichavada?"
+      },
+      {
+        id: 94,
+        phase: 6,
+        title: "Notas sensoriais e sabor",
+        focus: "Construir vocabulário claro para descrever nuances frutadas, cítricas, florais, amadeiradas, especiadas ou terrosas.",
+        visual: "Roda de aromas e preenchimento das notas dominantes e secundárias.",
+        hook: "Quais notas sensoriais você mais valoriza: doces/frutadas ou terrosas/cítricas?"
+      },
+      {
+        id: 95,
+        phase: 6,
+        title: "Textura, suavidade e impacto na garganta",
+        focus: "Avaliar o conforto sensorial, a densidade e a limpeza do acabamento durante toda a prova.",
+        visual: "Registro de pontuação de suavidade e limpeza na ficha do ciclo.",
+        hook: "Para você, suavidade conta mais pontos do que intensidade de aroma?"
+      },
+      {
+        id: 96,
+        phase: 6,
+        title: "Evolução durante a sessão",
+        focus: "Observar como o perfil de sabor e a percepção geral se transformam do começo ao fim, revelando a persistência da cura.",
+        visual: "Notas finais de retrogosto e persistência aromática registradas no diário.",
+        hook: "Você também repara se o sabor se mantém fiel até o finalzinho?"
+      },
+      {
+        id: 97,
+        phase: 6,
+        title: "Preenchendo a ficha do deguste",
+        focus: "Consolidar todos os parâmetros da avaliação final em um cartão padrão para criar um histórico comparável de genéticas.",
+        visual: "Ficha completa preenchida ao lado do pote etiquetado da temporada.",
+        hook: "Quer que eu disponibilize esse modelo de Ficha de Deguste para você usar nos seus potes?"
+      },
+      {
+        id: 98,
+        phase: 6,
+        title: "Comparando ciclos e genéticas",
+        focus: "Cruzar os dados do Dia 1 (ambiente, solo e genética) com o resultado final no deguste para descobrir o que funcionou melhor.",
+        visual: "Caderno aberto comparando a primeira página de planejamento com a última página de avaliação.",
+        hook: "Olhando para trás, o que mais influenciou o resultado final: genética, solo ou cura?"
+      },
+      {
+        id: 99,
+        phase: 6,
+        title: "Lições do ciclo e o que faria diferente",
+        focus: "Balanço honesto dos acertos, imprevistos superados e ajustes concretos para elevar o nível na próxima rodada.",
+        visual: "Lista de melhorias práticas anotadas para a próxima temporada.",
+        hook: "Qual foi o maior aprendizado que você tirou acompanhando essa sequência?"
+      },
+      {
+        id: 100,
+        phase: 6,
+        title: "Encerramento do ciclo e início do próximo",
+        focus: "Celebrar a conclusão dos 100 episódios da semente ao deguste e abrir as portas para a próxima temporada do diário.",
+        visual: "Fechamento do caderno desta temporada e preparação limpa do espaço para a próxima semente.",
+        hook: "Temporada concluída! Qual genética e qual tipo de solo você quer ver na próxima jornada?"
+      }
+    ];
+
+    // =========================================================================
+    // ESTADO DA APLICAÇÃO & PERSISTÊNCIA
+    // =========================================================================
+    const STORAGE_KEY = "semente_ao_deguste_v1";
+
+    let userState = loadState();
+    let currentPhaseFilter = "all";
+    let currentStatusFilter = "all";
+    let currentSearchQuery = "";
+    let openAccordionIds = new Set([1]); // Abre o Ep. 01 por padrão para guiar o visitante
+
+    function loadState() {
+      let local = {};
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) local = JSON.parse(raw);
+      } catch (e) {
+        console.warn("Não foi possível ler localStorage:", e);
+      }
+      // Mescla configuração salva no código (SAVED_VIDEOS_CONFIG) com alterações locais
+      const merged = {};
+      for (const ep of EPISODES_DATA) {
+        const fromCode = SAVED_VIDEOS_CONFIG[ep.id] || {};
+        const fromLocal = local[ep.id] || {};
+        merged[ep.id] = {
+          videoUrl: fromLocal.videoUrl !== undefined ? fromLocal.videoUrl : (fromCode.videoUrl || ""),
+          published: fromLocal.published !== undefined ? fromLocal.published : Boolean(fromCode.published)
+        };
+      }
+      return merged;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(userState));
+      } catch (e) {
+        console.warn("Não foi possível salvar no localStorage:", e);
+      }
+      updateProgressUI();
+    }
+
+    // =========================================================================
+    // PARSER INTELIGENTE DE VÍDEO (YOUTUBE, SHORTS, INSTAGRAM, MP4)
+    // =========================================================================
+    function parseVideoEmbed(url) {
+      if (!url || !url.trim()) return null;
+      const clean = url.trim();
+
+      // YouTube / YouTube Shorts
+      const ytMatch = clean.match(
+        /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+      );
+      if (ytMatch && ytMatch[1]) {
+        return {
+          type: "youtube",
+          embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}`,
+          originalUrl: clean,
+          label: "YouTube"
+        };
+      }
+
+      // Instagram Post / Reel
+      const igMatch = clean.match(
+        /instagram\.com\/(?:p|reel|reels|tv)\/([a-zA-Z0-9_-]+)/
+      );
+      if (igMatch && igMatch[1]) {
+        return {
+          type: "instagram",
+          embedUrl: `https://www.instagram.com/p/${igMatch[1]}/embed`,
+          originalUrl: clean,
+          label: "Instagram"
+        };
+      }
+
+      // Arquivo de vídeo direto (.mp4, .webm, .ogg)
+      if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(clean)) {
+        return {
+          type: "video",
+          embedUrl: clean,
+          originalUrl: clean,
+          label: "Vídeo Direto"
+        };
+      }
+
+      // Link externo genérico (Drive, TikTok, etc.)
+      return {
+        type: "link",
+        embedUrl: clean,
+        originalUrl: clean,
+        label: "Link Externo"
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // =========================================================================
+    // RENDERIZAÇÃO DAS FASES E SANFONAS DOS 100 EPISÓDIOS
+    // =========================================================================
+    function getFilteredEpisodes() {
+      const q = currentSearchQuery.trim().toLowerCase();
+
+      return EPISODES_DATA.filter((ep) => {
+        const state = userState[ep.id] || { videoUrl: "", published: false };
+        const hasVideo = Boolean(state.videoUrl && state.videoUrl.trim());
+
+        // Filtro por fase
+        if (currentPhaseFilter !== "all" && String(ep.phase) !== currentPhaseFilter) {
+          return false;
+        }
+
+        // Filtro por status
+        if (currentStatusFilter === "with-video" && !hasVideo && !state.published) {
+          return false;
+        }
+        if (currentStatusFilter === "pending" && (hasVideo || state.published)) {
+          return false;
+        }
+
+        // Filtro por busca textual
+        if (q) {
+          const epNumPadded = String(ep.id).padStart(2, "0");
+          const haystack = `${ep.id} ep ${epNumPadded} ep. ${epNumPadded} ${ep.title} ${ep.focus} ${ep.visual} ${ep.hook}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+
+        return true;
+      });
+    }
+
+    function renderEpisodes() {
+      const container = document.getElementById("episodesContainer");
+      const emptyState = document.getElementById("emptyState");
+      const countEl = document.getElementById("filterResultCount");
+
+      const filtered = getFilteredEpisodes();
+      countEl.textContent = `Exibindo ${filtered.length} de ${EPISODES_DATA.length} episódios`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      // Agrupa os episódios filtrados por fase
+      const htmlSections = PHASES.map((phase) => {
+        const phaseEpisodes = filtered.filter((ep) => ep.phase === phase.id);
+        if (phaseEpisodes.length === 0) return "";
+
+        const itemsHtml = phaseEpisodes.map((ep) => renderAccordionItem(ep, phase)).join("");
+
+        return `
+          <div class="space-y-3" data-phase-group="${phase.id}">
+            <!-- Cabeçalho da Fase -->
+            <div class="flex flex-col justify-between gap-2 border-b border-emerald-400/15 pb-3 sm:flex-row sm:items-end">
+              <div>
+                <div class="flex items-center gap-2 font-mono text-xs">
+                  <span class="rounded-md bg-emerald-400/10 px-2 py-0.5 font-semibold text-sage-400">${phase.code}</span>
+                  <span class="text-gray-400">${phase.range}</span>
+                </div>
+                <h2 class="mt-1.5 text-xl font-bold tracking-tight text-white sm:text-2xl">${phase.title}</h2>
+                <p class="mt-0.5 text-sm text-gray-400">${phase.subtitle}</p>
+              </div>
+              <span class="font-mono text-xs text-gray-500">${phaseEpisodes.length} episódio(s)</span>
+            </div>
+
+            <!-- Lista de Sanfonas da Fase -->
+            <div class="space-y-2.5">
+              ${itemsHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = htmlSections;
+    }
+
+    function renderAccordionItem(ep, phase) {
+      const state = userState[ep.id] || { videoUrl: "", published: false };
+      const epNum = String(ep.id).padStart(2, "0");
+      const isOpen = openAccordionIds.has(ep.id);
+      const parsedVideo = parseVideoEmbed(state.videoUrl);
+      const isReady = Boolean(parsedVideo) || state.published;
+
+      return `
+        <article
+          id="ep-${ep.id}"
+          class="accordion-item botanical-card botanical-card-hover rounded-2xl ${isOpen ? "is-open border-emerald-400/35" : ""}"
+          data-ep-id="${ep.id}"
+        >
+          <!-- Cabeçalho Clicável da Sanfona -->
+          <button
+            type="button"
+            onclick="toggleAccordion(${ep.id})"
+            aria-expanded="${isOpen}"
+            class="flex w-full items-center justify-between gap-3 px-4 py-4 text-left sm:px-6"
+          >
+            <div class="flex min-w-0 items-center gap-3 sm:gap-4">
+              <span class="shrink-0 rounded-xl border ${isReady ? "border-sage-400/40 bg-sage-400/15 text-sage-400" : "border-emerald-400/15 bg-forest-950 text-gray-300"} px-2.5 py-1.5 font-mono text-xs font-semibold">
+                EP. ${epNum}
+              </span>
+              <div class="min-w-0">
+                <h3 class="truncate text-sm font-bold text-gray-100 sm:text-base">${escapeHtml(ep.title)}</h3>
+                <p class="mt-0.5 truncate text-xs text-gray-400 sm:hidden">${escapeHtml(ep.focus)}</p>
+              </div>
+            </div>
+
+            <div class="flex shrink-0 items-center gap-2.5">
+              ${
+                parsedVideo
+                  ? `<span class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-sage-400/30 bg-sage-400/10 px-2.5 py-1 font-mono text-[11px] font-medium text-sage-400">
+                      <span class="h-1.5 w-1.5 rounded-full bg-sage-400"></span>
+                      Vídeo (${parsedVideo.label})
+                    </span>`
+                  : state.published
+                  ? `<span class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-sage-400/30 bg-sage-400/10 px-2.5 py-1 font-mono text-[11px] font-medium text-sage-400">
+                      Gravado
+                    </span>`
+                  : `<span class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-gray-700 bg-forest-950 px-2.5 py-1 font-mono text-[11px] text-gray-400">
+                      Em produção
+                    </span>`
+              }
+              <div class="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-400/15 bg-forest-950 text-gray-400">
+                <svg class="accordion-chevron h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </div>
+            </div>
+          </button>
+
+          <!-- Corpo Expansível da Sanfona -->
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="border-t border-emerald-400/15 px-4 pb-6 pt-5 sm:px-6">
+                <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+
+                  <!-- Coluna Esquerda: Roteiro Editorial & Direção -->
+                  <div class="space-y-4 lg:col-span-7">
+                    <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                      <span class="rounded-md border border-emerald-400/20 bg-forest-950 px-2.5 py-1 text-sage-400">${phase.code}</span>
+                      <span class="text-gray-500">•</span>
+                      <span class="text-gray-400">Episódio ${epNum} de 100</span>
+                    </div>
+
+                    <div class="rounded-2xl border border-emerald-400/10 bg-forest-950/70 p-4">
+                      <span class="block font-mono text-[11px] uppercase tracking-wider text-sage-400">Foco do Episódio</span>
+                      <p class="mt-1.5 text-sm leading-relaxed text-gray-200">${escapeHtml(ep.focus)}</p>
+                    </div>
+
+                    <div class="rounded-2xl border border-emerald-400/10 bg-forest-950/70 p-4">
+                      <span class="block font-mono text-[11px] uppercase tracking-wider text-emerald-300">O que mostrar na tela</span>
+                      <p class="mt-1.5 text-sm leading-relaxed text-gray-300">${escapeHtml(ep.visual)}</p>
+                    </div>
+
+                    <div class="rounded-2xl border border-amber-400/20 bg-amber-500/5 p-4">
+                      <span class="block font-mono text-[11px] uppercase tracking-wider text-amber-400">Gancho / Pergunta para engajamento</span>
+                      <p class="mt-1.5 text-sm italic leading-relaxed text-amber-100/90">"${escapeHtml(ep.hook)}"</p>
+                    </div>
+                  </div>
+
+                  <!-- Coluna Direita: Espaço Dedicado para o Vídeo -->
+                  <div class="flex flex-col justify-between rounded-2xl border border-emerald-400/20 bg-forest-950 p-4 sm:p-5 lg:col-span-5">
+                    <div>
+                      <div class="mb-3 flex items-center justify-between gap-2">
+                        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-200">
+                          Vídeo do Episódio
+                        </span>
+                        <label class="inline-flex cursor-pointer items-center gap-2 text-xs text-gray-300 select-none">
+                          <input
+                            type="checkbox"
+                            ${state.published ? "checked" : ""}
+                            onchange="togglePublished(${ep.id}, this.checked)"
+                            class="h-4 w-4 rounded border-emerald-400/30 bg-forest-900 accent-emerald-500"
+                          />
+                          <span>Publicado</span>
+                        </label>
+                      </div>
+
+                      ${renderVideoArea(ep.id, parsedVideo, state.videoUrl)}
+                    </div>
+
+                    <!-- Formulário para Adicionar / Editar Link do Vídeo -->
+                    <div class="mt-4 border-t border-emerald-400/10 pt-3.5">
+                      <label for="video-input-${ep.id}" class="block font-mono text-[11px] text-gray-400">
+                        Link do Reels, YouTube, Shorts ou MP4:
+                      </label>
+                      <div class="mt-1.5 flex gap-2">
+                        <input
+                          id="video-input-${ep.id}"
+                          type="url"
+                          value="${escapeHtml(state.videoUrl || "")}"
+                          placeholder="https://www.instagram.com/reel/..."
+                          class="min-w-0 flex-1 rounded-xl border border-emerald-400/20 bg-forest-900 px-3 py-2 text-xs text-gray-100 placeholder-gray-500 outline-none focus:border-sage-400"
+                        />
+                        <button
+                          type="button"
+                          onclick="saveEpisodeVideo(${ep.id})"
+                          class="shrink-0 rounded-xl bg-sage-500 px-3.5 py-2 text-xs font-bold text-forest-950 transition hover:bg-sage-400"
+                        >
+                          Salvar
+                        </button>
+                      </div>
+                      ${
+                        state.videoUrl
+                          ? `<div class="mt-2 flex items-center justify-between text-[11px]">
+                              <a href="${escapeHtml(state.videoUrl)}" target="_blank" rel="noopener noreferrer" class="font-mono text-sage-400 hover:underline">
+                                Abrir link original ↗
+                              </a>
+                              <button type="button" onclick="removeEpisodeVideo(${ep.id})" class="font-mono text-red-400/80 hover:text-red-300">
+                                Remover vídeo
+                              </button>
+                            </div>`
+                          : ""
+                      }
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderVideoArea(epId, parsedVideo, rawUrl) {
+      if (!parsedVideo) {
+        return `
+          <div class="flex aspect-video w-full flex-col items-center justify-center rounded-xl border border-dashed border-emerald-400/25 bg-forest-900/60 p-5 text-center">
+            <div class="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-400/20 bg-forest-950 text-sage-400">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </div>
+            <p class="mt-3 text-xs font-semibold text-gray-200">Espaço reservado para o vídeo</p>
+            <p class="mt-1 max-w-[230px] text-[11px] leading-relaxed text-gray-400">
+              Cole abaixo o link do Instagram Reels, YouTube ou arquivo de vídeo assim que publicar.
+            </p>
+          </div>
+        `;
+      }
+
+      if (parsedVideo.type === "youtube") {
+        return `
+          <div class="aspect-video w-full overflow-hidden rounded-xl border border-emerald-400/25 bg-black">
+            <iframe
+              src="${escapeHtml(parsedVideo.embedUrl)}"
+              title="Player do Episódio ${epId}"
+              class="h-full w-full"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        `;
+      }
+
+      if (parsedVideo.type === "instagram") {
+        return `
+          <div class="w-full overflow-hidden rounded-xl border border-emerald-400/25 bg-white">
+            <iframe
+              src="${escapeHtml(parsedVideo.embedUrl)}"
+              title="Instagram Episódio ${epId}"
+              class="h-[360px] w-full"
+              frameborder="0"
+              scrolling="no"
+              allowtransparency="true"
+            ></iframe>
+          </div>
+        `;
+      }
+
+      if (parsedVideo.type === "video") {
+        return `
+          <div class="aspect-video w-full overflow-hidden rounded-xl border border-emerald-400/25 bg-black">
+            <video src="${escapeHtml(parsedVideo.embedUrl)}" controls class="h-full w-full object-contain"></video>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="flex aspect-video w-full flex-col items-center justify-center rounded-xl border border-sage-400/30 bg-forest-900 p-5 text-center">
+          <span class="rounded-full bg-sage-400/15 px-3 py-1 font-mono text-xs font-semibold text-sage-400">Vídeo Vinculado</span>
+          <p class="mt-2.5 text-xs text-gray-300">Este link abre em plataforma externa.</p>
+          <a
+            href="${escapeHtml(rawUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-sage-500 px-4 py-2 text-xs font-bold text-forest-950 hover:bg-sage-400"
+          >
+            Assistir Episódio ↗
+          </a>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // INTERAÇÕES DAS SANFONAS E VÍDEOS
+    // =========================================================================
+    function toggleAccordion(epId) {
+      if (openAccordionIds.has(epId)) {
+        openAccordionIds.delete(epId);
+      } else {
+        openAccordionIds.add(epId);
+      }
+
+      const item = document.querySelector(`.accordion-item[data-ep-id="${epId}"]`);
+      if (item) {
+        const isOpen = openAccordionIds.has(epId);
+        item.classList.toggle("is-open", isOpen);
+        item.classList.toggle("border-emerald-400/35", isOpen);
+        const btn = item.querySelector("button[aria-expanded]");
+        if (btn) btn.setAttribute("aria-expanded", String(isOpen));
+      }
+    }
+
+    function saveEpisodeVideo(epId) {
+      const input = document.getElementById(`video-input-${epId}`);
+      if (!input) return;
+      const url = input.value.trim();
+
+      userState[epId] = {
+        ...userState[epId],
+        videoUrl: url,
+        published: url ? true : userState[epId].published
+      };
+      openAccordionIds.add(epId);
+      saveState();
+      renderEpisodes();
+      showToast(url ? `Vídeo salvo no Episódio ${String(epId).padStart(2, "0")}!` : "Link atualizado.");
+    }
+
+    function removeEpisodeVideo(epId) {
+      userState[epId] = {
+        ...userState[epId],
+        videoUrl: "",
+        published: false
+      };
+      openAccordionIds.add(epId);
+      saveState();
+      renderEpisodes();
+      showToast(`Vídeo removido do Episódio ${String(epId).padStart(2, "0")}.`);
+    }
+
+    function togglePublished(epId, isChecked) {
+      userState[epId] = {
+        ...userState[epId],
+        published: isChecked
+      };
+      openAccordionIds.add(epId);
+      saveState();
+      renderEpisodes();
+    }
+
+    function updateProgressUI() {
+      let publishedCount = 0;
+      let videoCount = 0;
+
+      for (const ep of EPISODES_DATA) {
+        const st = userState[ep.id] || {};
+        const hasVid = Boolean(st.videoUrl && st.videoUrl.trim());
+        if (hasVid) videoCount++;
+        if (hasVid || st.published) publishedCount++;
+      }
+
+      const pct = Math.round((publishedCount / EPISODES_DATA.length) * 100);
+      document.getElementById("headerProgressBadge").textContent = `${publishedCount} / 100 Publicados`;
+      document.getElementById("progressStatsText").textContent = `${pct}% concluído • ${videoCount} vídeo(s) vinculado(s)`;
+      document.getElementById("progressBarFill").style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // FILTROS, BUSCA & CONTROLES GLOBAIS
+    // =========================================================================
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      currentSearchQuery = e.target.value;
+      renderEpisodes();
+    });
+
+    document.querySelectorAll(".phase-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentPhaseFilter = btn.dataset.phase;
+        document.querySelectorAll(".phase-pill").forEach((pill) => {
+          const active = pill.dataset.phase === currentPhaseFilter;
+          pill.className = active
+            ? "phase-pill shrink-0 rounded-full border border-sage-400/50 bg-sage-400/15 px-3.5 py-1.5 text-xs font-semibold text-sage-400 transition"
+            : "phase-pill shrink-0 rounded-full border border-emerald-400/15 bg-forest-950 px-3.5 py-1.5 text-xs font-medium text-gray-400 hover:border-emerald-400/35 hover:text-gray-200 transition";
+        });
+        renderEpisodes();
+      });
+    });
+
+    document.querySelectorAll(".status-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentStatusFilter = btn.dataset.status;
+        document.querySelectorAll(".status-btn").forEach((b) => {
+          const active = b.dataset.status === currentStatusFilter;
+          b.className = active
+            ? "status-btn rounded-lg bg-emerald-400/15 px-3 py-1.5 text-sage-400 transition"
+            : "status-btn rounded-lg px-3 py-1.5 text-gray-400 hover:text-gray-200 transition";
+        });
+        renderEpisodes();
+      });
+    });
+
+    document.getElementById("expandAllBtn").addEventListener("click", () => {
+      const visible = getFilteredEpisodes();
+      visible.forEach((ep) => openAccordionIds.add(ep.id));
+      renderEpisodes();
+    });
+
+    document.getElementById("collapseAllBtn").addEventListener("click", () => {
+      openAccordionIds.clear();
+      renderEpisodes();
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      currentSearchQuery = "";
+      currentPhaseFilter = "all";
+      currentStatusFilter = "all";
+      document.getElementById("searchInput").value = "";
+      document.querySelector('.phase-pill[data-phase="all"]').click();
+      document.querySelector('.status-btn[data-status="all"]').click();
+    });
+
+    // =========================================================================
+    // MODAL DE EXPORTAÇÃO / BACKUP PARA GITHUB
+    // =========================================================================
+    const exportModal = document.getElementById("exportModal");
+    const exportTextarea = document.getElementById("exportTextarea");
+
+    function buildActiveConfigObject() {
+      const activeOnly = {};
+      for (const ep of EPISODES_DATA) {
+        const st = userState[ep.id];
+        if (st && (st.videoUrl || st.published)) {
+          activeOnly[ep.id] = {
+            videoUrl: st.videoUrl || "",
+            published: Boolean(st.published)
+          };
+        }
+      }
+      return activeOnly;
+    }
+
+    function openExportModal() {
+      const activeConfig = buildActiveConfigObject();
+      const formattedCode = `const SAVED_VIDEOS_CONFIG = ${JSON.stringify(activeConfig, null, 2)};`;
+      exportTextarea.value = formattedCode;
+      exportModal.classList.remove("hidden");
+      exportModal.classList.add("flex");
+    }
+
+    function closeExportModal() {
+      exportModal.classList.add("hidden");
+      exportModal.classList.remove("flex");
+    }
+
+    document.getElementById("openExportModalBtn").addEventListener("click", openExportModal);
+    document.getElementById("footerExportBtn").addEventListener("click", openExportModal);
+    document.getElementById("closeExportModalBtn").addEventListener("click", closeExportModal);
+    document.getElementById("doneExportBtn").addEventListener("click", closeExportModal);
+
+    exportModal.addEventListener("click", (e) => {
+      if (e.target === exportModal) closeExportModal();
+    });
+
+    document.getElementById("copyConfigBtn").addEventListener("click", () => {
+      exportTextarea.select();
+      exportTextarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+        showToast("Código copiado! Cole no SAVED_VIDEOS_CONFIG do seu GitHub.");
+      } catch (err) {
+        showToast("Selecione o texto acima e copie manualmente.");
+      }
+    });
+
+    document.getElementById("downloadJsonBtn").addEventListener("click", () => {
+      const dataStr = JSON.stringify(buildActiveConfigObject(), null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "da-semente-ao-deguste-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup JSON baixado!");
+    });
+
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const imported = JSON.parse(event.target.result);
+          for (const key of Object.keys(imported)) {
+            const id = Number(key);
+            if (userState[id]) {
+              userState[id] = {
+                videoUrl: imported[key].videoUrl || "",
+                published: Boolean(imported[key].published)
+              };
+            }
+          }
+          saveState();
+          renderEpisodes();
+          openExportModal();
+          showToast("Backup restaurado com sucesso!");
+        } catch (err) {
+          showToast("Arquivo JSON inválido.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // =========================================================================
+    // TOAST NOTIFICATION
+    // =========================================================================
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById("toastNotification");
+      const msgEl = document.getElementById("toastMessage");
+      msgEl.textContent = message;
+      toast.classList.remove("translate-y-4", "opacity-0");
+      toast.classList.add("translate-y-0", "opacity-100");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("translate-y-4", "opacity-0");
+        toast.classList.remove("translate-y-0", "opacity-100");
+      }, 3200);
+    }
+
+    // Inicialização
+    updateProgressUI();
+    renderEpisodes();
+  </script>
+</body>
+</html>
+```
